@@ -223,6 +223,20 @@ export const demonList = [
     video: "2H_QSVao7DI?si=rmEVdIh6a0NWpV7V"
   },
   {
+    name: "Untitled",
+    creator: "iiLuna & more",
+    image: "/Demonlist/Thumbnails/Untitled.png",
+    difficulty: "Hard tier NLW",
+    opinion: "Low Insane tier NLW",
+    difficultyValue: 6.15,
+    fps: "240 (CBS)",
+    attempts: "7596",
+    worstFail: "100%",
+    enjoyment: "0.5/10",
+    date: "2/8/2026",
+    video: "RkcXWg-BIn0?si=xLHqztF7IeweU2jO"
+  },
+  {
     name: "Gravity",
     creator: "KazaGD & Slayer",
     image: "/Demonlist/Thumbnails/Gravity.png",
@@ -436,6 +450,7 @@ export const demonList = [
     date: "26/1/2023",
     video: "BbGiPoHRufo?si=DXvfvu4aFMC3Jhcd"
   },
+  // Not list worthy
   {
     name: "Night Party",
     creator: "Rlol & more",
@@ -451,7 +466,6 @@ export const demonList = [
     date: "29/1/2024",
     video: "YIaHcJRDKRQ?si=-k2_n3nWMU30j8yw"
   },
-  // Not list worthy
   {
     name: "Marathon",
     fallbackName: "Marathon (weoweoteo)",
