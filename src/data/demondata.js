@@ -167,6 +167,20 @@ export const demonList = [
     video: "16SSkm92iQ8?si=nphFatatRrrOxxLE"
   },
   {
+    name: "Belloq",
+    creator: "Sminx & more",
+    image: "/Demonlist/Thumbnails/Belloq.png",
+    difficulty: "Remorseless tier NLW",
+    opinion: "Mid Extreme tier NLW",
+    difficultyValue: 7.39,
+    fps: "240 (CBS)",
+    attempts: "13141",
+    worstFail: "89%",
+    enjoyment: "9.5/10",
+    date: "8/20/2026",
+    video: "1AprYMtwYD4?si=_iJkQZsbSVmQllFQ"
+  },
+  {
     name: "SubSonic",
     creator: "ViPriN & more",
     image: "/Demonlist/Thumbnails/SubSonic.png",
@@ -435,6 +449,7 @@ export const demonList = [
     date: "7/2/2026",
     video: "Nnmplz2ZWd0?si=UUcZ5oE9-o9Q2VxT"
   },
+  // Not list worthy
   {
     name: "MELTDOWN",
     creator: "Darwin",
@@ -450,7 +465,6 @@ export const demonList = [
     date: "26/1/2023",
     video: "BbGiPoHRufo?si=DXvfvu4aFMC3Jhcd"
   },
-  // Not list worthy
   {
     name: "Night Party",
     creator: "Rlol & more",

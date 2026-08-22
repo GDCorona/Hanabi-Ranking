@@ -9,7 +9,8 @@ const opinionChangelogData = [
     { date: "May 5, 2026", desc: "This new demonlist was created!" },
     { date: "May 14, 2026", desc: "Subsonic placed at #11, HURRICANE out of top 30." },
     { date: "July 17, 2026", desc: "Caution placed at #20, Marathon out of top 30." },
-    { date: "August 2, 2026", desc: "Untitled placed at #15, Night Party out of top 30." }
+    { date: "August 2, 2026", desc: "Untitled placed at #15, Night Party out of top 30." },
+    { date: "August 20, 2026", desc: "Belloq placed at #11, MELTDOWN out of top 30." }
 ]; 
 const aredlChangelogData = [
     { date: "May 5, 2026", desc: "This new demonlist was created!" },
@@ -17,7 +18,8 @@ const aredlChangelogData = [
     { date: "May 21, 2026", desc: "EXTREME MEMORY MIX placed at #29, Volume out of top 30." },
     { date: "July 10, 2026", desc: "Brain Power placed at #26, Sky Tech out of top 30." },
     { date: "July 17, 2026", desc: "Caution placed at #24, EXTREME MEMORY MIX out of top 30." },
-    { date: "August 2, 2026", desc: "Untitled placed at #13, HURRICANE out of top 30." }
+    { date: "August 2, 2026", desc: "Untitled placed at #13, HURRICANE out of top 30." },
+    { date: "August 20, 2026", desc: "Belloq placed at #9, Cerebral Hemorrhage out of top 30." },
 ];
 
 export default function Demonlist() {
