@@ -177,7 +177,7 @@ export const demonList = [
     attempts: "13141",
     worstFail: "89%",
     enjoyment: "9.5/10",
-    date: "8/20/2026",
+    date: "20/8/2026",
     video: "1AprYMtwYD4?si=_iJkQZsbSVmQllFQ"
   },
   {
