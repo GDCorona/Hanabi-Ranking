@@ -32,7 +32,7 @@ const techData = {
     },
     react: { 
         title: "React", 
-        desc: "This has always been my must-learn to level up my front-end skills. I've only grasped the fundamentals to create a simple website for my group project. Gonna migrate this website to React soon when I finished all of the basic features.",
+        desc: "This has always been my must-learn to level up my front-end skills. I've only grasped the fundamentals of it to create this website and there's still a lot more to learn. Gonna try to dive deeper into it and possibly migrate to Next.js in the future.",
         img: "/About/react.svg", 
         deg: "deg-72"
     },
@@ -425,7 +425,7 @@ export default function About() {
                         <div className="text-(--textColor)">
                             <h3 className="text-3xl font-bold mb-4">English</h3>
                             <p className="text-lg opacity-80 leading-relaxed">
-                                Apparently this is the first thing that has to be mentioned, when you are not a native English speaker lol =/. English has been taught throughout my school life and I've been exposed to a superfluous amount of English shows, games and songs so as a matter of fact I've developed a strong bond with it. My reading and listening skills are okay enough to understand everyday English contents but writing and particularly speaking are still a pain in the neck. I hope to improve them in the near future since I've gotten a chance to connect with a lot more Internet friends so I need to be able to communicate with them better.
+                                Apparently this is the first thing that has to be mentioned, when you are not a native English speaker lol =/. English has been taught throughout my school life and I've been exposed to a superfluous amount of English shows, games and songs so as a matter of fact I've developed a strong bond with it. My reading and listening skills are good enough to understand everyday English content but writing and particularly speaking are still a pain in the neck. I hope to improve them in the near future since I've gotten a chance to connect with a lot more Internet friends so I need to be able to communicate with them better.
                             </p>
                         </div>
                     </div>
