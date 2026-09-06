@@ -12,7 +12,7 @@ import { demonList } from './data/demondata';
 export default function App() {
     useEffect(() => {
         // --- Global Asset Preloader ---
-        const preloadImage = (src) => {
+        const preloadImage = (src: string) => {
             return new Promise((resolve) => {
                 const img = new Image();
                 img.onload = resolve;
@@ -51,7 +51,7 @@ export default function App() {
                 <Route path="/" element={<Layout />}>
                     <Route index element={<Home />} />
                     <Route path="demonlist" element={<Demonlist />} />
-                    <Route path="demoninfo" element={<Demoninfo />} />
+                    <Route path="demoninfo/:id" element={<Demoninfo />} />
                     <Route path="waifu" element={<Waifu />} />
                     <Route path="about" element={<About />} />
                 </Route>

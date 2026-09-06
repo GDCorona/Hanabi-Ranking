@@ -1,7 +1,7 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, type MouseEvent } from 'react';
 import { useLocation } from 'react-router-dom';
 
-export default function Navbar({ onNavigate }) {
+export default function Navbar({ onNavigate } : { onNavigate: (targetPath: string) => void }) {
     const location = useLocation();
     const [mobileOpen, setMobileOpen] = useState(false);
     const [desktopOpen, setDesktopOpen] = useState(true);
@@ -46,7 +46,7 @@ export default function Navbar({ onNavigate }) {
         return () => window.removeEventListener("resize", handleResize);
     }, []);
     // --- Navigation Helper ---
-    const handleLinkClick = (e, path) => {
+    const handleLinkClick = (e: MouseEvent<HTMLAnchorElement>, path: string) => {
         e.preventDefault();
         setMobileOpen(false);
         onNavigate(path);
@@ -90,7 +90,6 @@ export default function Navbar({ onNavigate }) {
             </button>
             {/* Desktop logo toggle */}
             <div 
-                alt="Logo" 
                 className={`w-10 h-10 md:hover:brightness-125 md:cursor-pointer transition-transform duration-1000 ${desktopOpen ? 'rotate-360' : '-rotate-360'}`} 
                 onClick={toggleDesktopNav}
             >

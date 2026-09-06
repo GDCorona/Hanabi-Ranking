@@ -1,15 +1,15 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, type MouseEvent} from 'react';
 import { useLocation } from 'react-router-dom';
 import { CONFIG } from '../config';
 import { useDialog } from '../context/DialogContext';
 
-export default function Footer({ onNavigate }) {
+export default function Footer({ onNavigate } : { onNavigate: (targetPath: string) => void }) {
     const location = useLocation();
     const [visits, setVisits] = useState("...");
     const [showTopBtn, setShowTopBtn] = useState(false);
     const isDemonInfoPage = location.pathname.includes('/demoninfo');
     const { showDialog } = useDialog();
-    const memeAudioRef = useRef(null);
+    const memeAudioRef = useRef<HTMLAudioElement>(null);
 
     useEffect(() => {
         memeAudioRef.current = new Audio("https://feeds.soundcloud.com/stream/1602217236-corona-689894639-meme.mp3");
@@ -64,12 +64,12 @@ export default function Footer({ onNavigate }) {
             // Wait for meme image to be fully loaded
             const img = new Image();
             img.src = "/Photos/meme.jpg";
-            await new Promise((resolve) => {
+            await new Promise<void>((resolve) => {
                 if (img.complete) {
                     resolve();
                 } else {
-                    img.onload = resolve;
-                    img.onerror = resolve;
+                    img.onload = () => resolve();
+                    img.onerror = () => resolve();
                 }
             });    
             if (memeAudioRef.current) {
@@ -81,7 +81,7 @@ export default function Footer({ onNavigate }) {
             console.error("Failed to update visits:", err);
         } 
     };
-    const handleLinkClick = (e, path) => {
+    const handleLinkClick = (e: MouseEvent<HTMLAnchorElement>, path: string) => {
         e.preventDefault();
         onNavigate(path);
     };

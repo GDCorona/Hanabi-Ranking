@@ -1,22 +1,34 @@
 import { useState, useEffect, useRef, useMemo } from 'react';
 import { createPortal } from 'react-dom';
-import { waifuList, waifu_honorable } from '../data/waifudata';
+import { type WaifuType, type WaifuHonorableType, waifuList, waifu_honorable } from '../data/waifudata';
 import Comments from '../components/Comments';
 import './waifu.css';
 
-const sortKeys = ['personality', 'appearance', 'voice'];
+// --- Types ---
+type WaifuCardType = {
+    waifu: WaifuType | WaifuHonorableType; // Can be either type of waifu
+    index: number;
+    isHonorable: boolean;
+    sortType?: number;
+    activeWaifu: string | null;
+    onToggle: (waifu: WaifuType | WaifuHonorableType, isHonorable: boolean, isChecked: boolean) => void;
+    avtIndex?: number;
+    onAvtClick: (name: string) => void;
+}
+// --- Sort Options ---
+const sortKeys: Array<'personality' | 'appearance' | 'voice'> = ['personality', 'appearance', 'voice'];
 const sortLabels = ['Personality', 'Appearance', 'Voice'];
 
 // ---  Waifu Card ---
-const WaifuCard = ({ waifu, index, isHonorable, sortType, activeWaifu, onToggle, avtIndex, onAvtClick }) => {
+const WaifuCard = ({ waifu, index, isHonorable, sortType = 0, activeWaifu, onToggle, avtIndex = 0, onAvtClick } : WaifuCardType) => {
     const cardRef = useRef(null);
     const [isVisible, setIsVisible] = useState(false);
     const [isSpinning, setIsSpinning] = useState(false);
     const directionClass = index % 2 === 0 ? 'waifu-left' : 'waifu-right';
     const moveClass = isVisible ? (index % 2 === 0 ? 'leftMove' : 'rightMove') : '';
     const isChecked = activeWaifu === waifu.name;
-    const currentAvt = isHonorable ? waifu.avt : waifu.avt[avtIndex || 0];
-    const infoText = isHonorable ? waifu.info : waifu.info[sortType];
+    const currentAvt = isHonorable ? (waifu as WaifuHonorableType).avt : (waifu as WaifuType).avt[avtIndex];
+    const infoText = isHonorable ? (waifu as WaifuHonorableType).info : (waifu as WaifuType).info[sortType];
     // Slide-in animations
     useEffect(() => {
         const observer = new IntersectionObserver(([entry]) => {
@@ -29,27 +41,28 @@ const WaifuCard = ({ waifu, index, isHonorable, sortType, activeWaifu, onToggle,
     // Preload waifu avatars, bgs and audios
     const handleMouseEnter = () => {
         if (!isHonorable) {
-            if(waifu.avt) {
-                waifu.avt.forEach(avtString => {
+            const mainWaifu = waifu as WaifuType;
+            if(mainWaifu.avt) {
+                mainWaifu.avt.forEach((avtString: string) => {
                     const rawUrl = avtString.replace(/^url\(['"]?/, '').replace(/['"]?\)$/, '');
                     const preloader = new Image();
                     preloader.src = rawUrl;
                 });
             }
-            if (waifu.bg) {
-                const rawBgUrl = waifu.bg.replace(/^url\(['"]?/, '').replace(/['"]?\)$/, '');
+            if (mainWaifu.bg) {
+                const rawBgUrl = mainWaifu.bg.replace(/^url\(['"]?/, '').replace(/['"]?\)$/, '');
                 const bgPreloader = new Image();
                 bgPreloader.src = rawBgUrl;
             }
-            if (waifu.audio) {
+            if (mainWaifu.audio) {
                 const audioPreloader = new Audio();
-                audioPreloader.src = waifu.audio;
+                audioPreloader.src = mainWaifu.audio;
                 audioPreloader.load();
             }
         }
     };
     // Change waifu avatar
-    const handleAvtClick = () => {
+    const handleCardAvtClick = () => {
         if (isHonorable) {
             alert('nah no image available :<');
             return;
@@ -71,7 +84,7 @@ const WaifuCard = ({ waifu, index, isHonorable, sortType, activeWaifu, onToggle,
             {/* Left Section (Avt) */}
             <div className="relative w-full md:w-2/5 p-8 flex items-center justify-center bg-linear-to-br from-(--buttonColor)/40 to-transparent">
                 <button
-                    onClick={handleAvtClick}
+                    onClick={handleCardAvtClick}
                     className={`w-30 h-30 sm:w-56 sm:h-56 md:w-64 md:h-64 rounded-full border-[0.35rem] border-(--textColor) shadow-[0_0_25px_var(--shadowColor)] bg-cover bg-center cursor-pointer shrink-0 transition-transform duration-500 hover:scale-105 ${isSpinning ? 'changeavt' : ''}`}
                     style={{ backgroundImage: currentAvt }}
                 />
@@ -117,12 +130,12 @@ const WaifuCard = ({ waifu, index, isHonorable, sortType, activeWaifu, onToggle,
 // --- Main Page ---
 export default function Waifu() {
     const [sortType, setSortType] = useState(() => Number(localStorage.getItem('waifu-sort')) || 0);
-    const [activeWaifu, setActiveWaifu] = useState(null);
+    const [activeWaifu, setActiveWaifu] = useState<string | null>(null);
     const [activeBg, setActiveBg] = useState('none');
     const [isLoading, setIsLoading] = useState(false);
     const audioRef = useRef(new Audio());
     // Dictionary tracking avatars: { "WaifuName": 1, "AnotherWaifu": 0 }
-    const [avtStates, setAvtStates] = useState(() => {
+    const [avtStates, setAvtStates] = useState<Record<string, number>>(() => {
         const saved = localStorage.getItem('waifu-avts');
         return saved ? JSON.parse(saved) : {};
     });
@@ -130,12 +143,15 @@ export default function Waifu() {
         return [...waifuList].sort((a, b) => a[sortKeys[sortType]] - b[sortKeys[sortType]]);
     }, [sortType]);
     // Toggle Switch
-    const handleToggle = (waifu, isHonorable, isChecked) => {
+    const handleToggle = (waifu: WaifuType | WaifuHonorableType, isHonorable: boolean, isChecked: boolean) => {
         if (isChecked) {
             setActiveWaifu(waifu.name);
-            if (!isHonorable && waifu.audio) {
-                audioRef.current.src = waifu.audio;
-                audioRef.current.play();
+            if (!isHonorable) {
+                const mainWaifu = waifu as WaifuType;
+                if(mainWaifu.audio){
+                    audioRef.current.src = mainWaifu.audio;
+                    audioRef.current.play();
+                }
             }
             setTimeout(() => setActiveBg(waifu.bg), 300);
         } else {
@@ -145,7 +161,7 @@ export default function Waifu() {
         }
     };
     // Avatar Clicking
-    const handleAvtClick = (name) => {
+    const handleAvtClick = (name: string) => {
         setAvtStates(prev => {
             const current = prev[name] || 0;
             const next = (current + 1) % 4;
@@ -163,7 +179,7 @@ export default function Waifu() {
     // -- Sort Dropdown ---
     const [isDropdownOpen, setIsDropdownOpen] = useState(false);
     const [visibleCount, setVisibleCount] = useState(0); 
-    const dropdownRef = useRef(null);
+    const dropdownRef = useRef<HTMLDivElement>(null);
     // Dropdown cascading effect
     useEffect(() => {
         if (isDropdownOpen) {
@@ -183,8 +199,8 @@ export default function Waifu() {
     }, [isDropdownOpen]);
     // Close dropdown when clicking outside
     useEffect(() => {
-        const handleClickOutside = (event) => {
-            if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+        const handleClickOutside = (event: MouseEvent) => {
+            if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
                 setIsDropdownOpen(false);
             }
         };
@@ -192,12 +208,12 @@ export default function Waifu() {
         return () => document.removeEventListener('mousedown', handleClickOutside);
     }, []);
     // Select sort type
-    const handleSortSelect = (index) => {
+    const handleSortSelect = (index: number) => {
         setIsDropdownOpen(false);
         setIsLoading(true);
         setTimeout(() => {
             setSortType(index);
-            localStorage.setItem('waifu-sort', index);
+            localStorage.setItem('waifu-sort', String(index));
             setIsLoading(false);
         }, 1000);
     };
@@ -260,7 +276,8 @@ export default function Waifu() {
                     <WaifuCard 
                         key={waifu.name} 
                         waifu={waifu} 
-                        index={i} 
+                        index={i}
+                        isHonorable={false} 
                         sortType={sortType} 
                         activeWaifu={activeWaifu}
                         onToggle={handleToggle}

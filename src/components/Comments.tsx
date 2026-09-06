@@ -1,27 +1,36 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, type ChangeEvent, type SubmitEvent } from 'react';
 import { CONFIG } from '../config';
 import { useDialog } from '../context/DialogContext';
 
-export default function Comments({ pageName }) {
+export type CommentType = {
+    isPinned: boolean;
+    _id: string;
+    name: string;
+    avatar: string;
+    email: string;
+    text: string;
+    timestamp: string;
+}
+export default function Comments({ pageName } : { pageName: string }) {
     const { showDialog } = useDialog();
-    const [comments, setComments] = useState([]);
+    const [comments, setComments] = useState<CommentType[]>([]);
     const [formData, setFormData] = useState({ name: '', email: '', text: '' });
-    const [avatarFile, setAvatarFile] = useState(null);
+    const [avatarFile, setAvatarFile] = useState<File | null>(null);
     const [avatarPreview, setAvatarPreview] = useState('');
     const [emailError, setEmailError] = useState('');
-    const [ownedEmails, setOwnedEmails] = useState(() => {
+    const [ownedEmails, setOwnedEmails] = useState<string[]>(() => {
         const saved = localStorage.getItem('ownedEmails');
         return saved ? JSON.parse(saved) : [];
     });
     const loadComments = async () => {
         try {
             const res = await fetch(`${CONFIG.API_BASE_URL}/api/comments?page=${pageName}`);
-            const data = await res.json();
+            const data: CommentType[] = await res.json();
             // Pinned comments go first. Then sort by date
             const sortedComments = data.sort((a, b) => {
                 if (a.isPinned && !b.isPinned) return -1;
                 if (!a.isPinned && b.isPinned) return 1;
-                return new Date(b.timestamp) - new Date(a.timestamp); 
+                return new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime(); 
             });
             setComments(sortedComments);
         } catch (err) {
@@ -34,8 +43,8 @@ export default function Comments({ pageName }) {
         const interval = setInterval(() => setComments(prev => [...prev]), 60000);
         return () => clearInterval(interval);
     }, [pageName]);
-    const timeAgo = (timestamp) => {
-        const seconds = Math.floor((new Date() - new Date(timestamp)) / 1000); // difference in miliseconds -> seconds
+    const timeAgo = (timestamp: string) => {
+        const seconds = Math.floor((new Date().getTime() - new Date(timestamp).getTime()) / 1000); // difference in miliseconds -> seconds
         if (seconds < 60) return "just now";
         const minutes = Math.floor(seconds / 60);
         if (minutes < 60) return `${minutes} minute${minutes > 1 ? "s" : ""} ago`;
@@ -50,22 +59,22 @@ export default function Comments({ pageName }) {
         const years = Math.floor(days / 365);
         return `${years} year${years > 1 ? "s" : ""} ago`;
     };
-    const getFileHash = async (file) => {
+    const getFileHash = async (file: File) => {
         if (!file) return null;
         const buffer = await file.arrayBuffer();
         const hashBuffer = await crypto.subtle.digest('SHA-256', buffer);
         const hashArray = Array.from(new Uint8Array(hashBuffer));
         return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
     };
-    const handleFileChange = (e) => {
-        const file = e.target.files[0];
+    const handleFileChange = (e: ChangeEvent<HTMLInputElement>) => {
+        const file = e.target.files?.[0];
         if (file && file.type.startsWith("image/")) {
             setAvatarFile(file);
             setAvatarPreview(URL.createObjectURL(file));
         }
     };
 
-    const handleSubmit = async (e) => {
+    const handleSubmit = async (e: SubmitEvent<HTMLFormElement>) => {
         e.preventDefault();
         setEmailError("");
         const { name, email, text } = formData;
@@ -117,7 +126,7 @@ export default function Comments({ pageName }) {
             else showDialog(err.error || "Failed to post comment");
         }
     };
-    const handleEdit = async (comment) => {
+    const handleEdit = async (comment: CommentType) => {
         const newText = await showDialog("Edit your comment:", { 
             confirm: true, 
             input: true, 
@@ -133,7 +142,7 @@ export default function Comments({ pageName }) {
             if (res.ok) loadComments();
         }
     };
-    const handleDelete = async (comment) => {
+    const handleDelete = async (comment: CommentType) => {
         const proceed = await showDialog("Are you sure you want to delete this comment?", { confirm: true });
         if (proceed) {
             const res = await fetch(`${CONFIG.API_BASE_URL}/api/comments/${comment._id}?email=${encodeURIComponent(comment.email)}`, { method: "DELETE" });
@@ -174,7 +183,7 @@ export default function Comments({ pageName }) {
                         </div>
                     </div>
                     {/* Comment text */}
-                    <textarea rows="4" placeholder="Write your comment..." required value={formData.text} onChange={e => setFormData({...formData, text: e.target.value})}
+                    <textarea rows={4} placeholder="Write your comment..." required value={formData.text} onChange={e => setFormData({...formData, text: e.target.value})}
                         className="w-full resize-y p-4 border border-(--shadowColor)/30 rounded-xl bg-(--bgColor) text-(--textColor) placeholder-(--textColor)/50 focus:outline-none focus:ring-2 focus:ring-(--shadowColor) shadow-inner font-medium">  
                     </textarea>
                     {/* Submit button */}
@@ -193,7 +202,7 @@ export default function Comments({ pageName }) {
             <div className="space-y-8">
                 {comments.slice(0, visibleCount).map(c => (
                     <div key={c._id} className="flex flex-col sm:flex-row gap-4 sm:gap-6 group">
-                        <img src={c.avatar || "/Photos/defaultAvt.png"} onError={(e) => e.target.src="/Photos/defaultAvt.png"} alt="Avatar"
+                        <img src={c.avatar || "/Photos/defaultAvt.png"} onError={(e) => (e.target as HTMLImageElement).src="/Photos/defaultAvt.png"} alt="Avatar"
                             className="w-16 h-16 rounded-full object-cover border-2 border-(--shadowColor)/50 shadow-md mx-auto sm:mx-0" />
 
                         <div className={`flex-1 min-w-0 bg-(--bgColor) p-6 rounded-2xl transition-all duration-300

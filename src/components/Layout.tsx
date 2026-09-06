@@ -3,11 +3,18 @@ import { Outlet, useNavigate, useLocation } from 'react-router-dom';
 import Navbar from './Navbar';
 import Footer from './Footer';
 
+
+export type OutletContextType = {
+    triggerTransition: (targetPath: string) => void;
+    isGatesClosed: boolean;
+};
+type LockStateType = 'idle' | 'fadeIn' | 'fadeOut';
+
 export default function Layout() {
     const navigate = useNavigate();
     const location = useLocation();
     const [isGatesClosed, setIsGatesClosed] = useState(false);
-    const [lockState, setLockState] = useState('idle');
+    const [lockState, setLockState] = useState<LockStateType>('idle');
 
     // No scrollbar when gates are closed
     useEffect(() => {
@@ -19,16 +26,16 @@ export default function Layout() {
         return () => document.body.classList.remove('no-scroll');
     }, [isGatesClosed]);
     // Gates transition logic
-    const triggerTransition = (targetPath) => {
+    const triggerTransition = (targetPath: string) => {
         if (targetPath === location.pathname) return;
         setIsGatesClosed(true);
-        setTimeout(() => {
+        window.setTimeout(() => {
             setLockState('fadeIn');
-            setTimeout(() => {
+            window.setTimeout(() => {
                 navigate(targetPath);
                 window.scrollTo(0, 0);
                 setLockState('fadeOut');
-                setTimeout(() => {
+                window.setTimeout(() => {
                     setIsGatesClosed(false); 
                     setLockState('idle');
                 }, 800);
@@ -36,14 +43,14 @@ export default function Layout() {
         }, 800); 
         
     };
-
+    const contextValue: OutletContextType = { triggerTransition, isGatesClosed };
     return (
         <div className="min-h-screen flex flex-col relative overflow-x-hidden">
             {/* Navbar */}
             <Navbar onNavigate={triggerTransition} />
             {/* Page content */}
             <div className="grow flex flex-col w-full relative z-0">
-                <Outlet context={{ triggerTransition, isGatesClosed }} />
+                <Outlet context={contextValue} />
             </div>
             {/* Footer */}
             <Footer onNavigate={triggerTransition} />

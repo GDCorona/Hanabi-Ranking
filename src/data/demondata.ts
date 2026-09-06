@@ -1,4 +1,29 @@
-export const tiers = [
+// -- Types --
+export type TierType = {
+  name: string;
+  color: string;
+};
+
+export type DemonType = {
+  name: string;
+  fallbackName?: string;
+  creator: string;
+  visibility?: 'opinion' | 'aredl';
+  image: string;
+  difficulty: string;
+  opinion: string;
+  difficultyValue: number;
+  peakRank?: number;
+  fps: string;
+  attempts: string;
+  worstFail: string;
+  enjoyment: string;
+  date: string;
+  video: string;
+}
+
+// -- Data --
+export const tiers:TierType[] = [
   { name: "Insane Demon", color: "#0000ff" },
   { name: "Beginner", color: "#4a87e8" },
   { name: "Easy", color: "#00ffff" },
@@ -24,7 +49,7 @@ export const tiers = [
   x.71 - x.9: High
   x.91 - (x+1).09: High - Low (next tier)
 */
-export const demonList = [
+export const demonList:DemonType[] = [
   {
     name: "Lithium",
     creator: "L4TeZk & more",

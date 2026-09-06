@@ -5,22 +5,12 @@ export default function PageTitle() {
     const location = useLocation();
     useEffect(() => {
         const path = location.pathname;
+        if (path.startsWith('/demoninfo')) {
+            return; // Handled by Demoninfo.tsx
+        }
         let title = "Hanabi Ranking";
         if (path === '/demonlist') {
             title = "Demonlist - Hanabi Ranking";
-        } else if (path.includes('/demoninfo')) {
-            const searchParams = new URLSearchParams(location.search);
-            const name = searchParams.get('name');
-            const position = searchParams.get('position');
-            if (name && position) {
-                if (position === 'Legacy') {
-                    title = `${name}`;
-                } else {
-                    title = `#${position} - ${name}`;
-                }
-            } else {
-                title = "Demon Info - Hanabi Ranking";
-            }
         } else if (path === '/waifu') {
             title = "Waifu - Hanabi Ranking";
         } else if (path === '/about') {

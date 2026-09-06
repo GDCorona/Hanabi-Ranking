@@ -1,8 +1,19 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import { useOutletContext } from 'react-router-dom';
+import { type OutletContextType } from '../components/Layout';
 import './home.css';
 
-const creditsData = [
+// --- Types ---
+type CreditType = {
+    imgSrc: string;
+    imgAlt: string;
+    text: string;
+    linkHref: string;
+    linkText: string;
+}
+
+// --- Data ---
+const creditsData:CreditType[] = [
     {
         imgSrc: "/Photos/render.png", imgAlt: "render",
         text: "Render is currently where this website is hosted. It allows me to deploy frontend and backend together with ease and efficiency. Would highly recommend.",
@@ -38,18 +49,18 @@ const extendedCredits = [creditsData[creditsData.length - 1], ...creditsData, cr
 
 export default function Home() {
     // --- Ranking Features Section ---
-    const { triggerTransition } = useOutletContext();
-    const demonVideoRef = useRef(null);
-    const waifuVideoRef = useRef(null);
+    const { triggerTransition } = useOutletContext<OutletContextType>();
+    const demonVideoRef = useRef<HTMLVideoElement>(null);
+    const waifuVideoRef = useRef<HTMLVideoElement>(null);
     useEffect(() => {
         if (demonVideoRef.current) {
             demonVideoRef.current.playbackRate = 0.7;
         }
     }, []);
-    const handleIconClick = (e, targetUrl) => {
+    const handleIconClick = (e: MouseEvent<HTMLDivElement>, targetUrl: string) => {
         e.preventDefault();
         const wrapper = e.currentTarget;
-        const icon = wrapper.querySelector('img');
+        const icon = wrapper.querySelector('img') as HTMLImageElement;
         wrapper.style.pointerEvents = "none";
         if (demonVideoRef.current) demonVideoRef.current.pause();
         if (waifuVideoRef.current) waifuVideoRef.current.pause();
@@ -73,9 +84,9 @@ export default function Home() {
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
-                    const el = entry.target;
+                    const el = entry.target as HTMLElement;
                     const type = el.dataset.animate;
-                    const delay = el.dataset.delay || 0;    
+                    const delay = Number(el.dataset.delay) || 0;    
                     setTimeout(() => {
                         if (type === "grow") el.classList.add("animate-grow");
                         if (type === "branch") el.classList.add("animate-branch");
@@ -105,7 +116,7 @@ export default function Home() {
         setTransitionEnabled(true);
         setCurrentIndex(prev => prev - 1);
     };
-    const jumpToDot = (index) => {
+    const jumpToDot = (index:number) => {
         if (isTransitioning.current) return;
         isTransitioning.current = true;
         setTransitionEnabled(true);

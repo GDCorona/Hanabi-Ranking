@@ -1,4 +1,28 @@
-export const waifuList = [
+// -- Types --
+export type WaifuType = {
+    personality: number;
+    appearance: number;
+    voice: number;
+    name: string;
+    anime: string;
+    avt: string[];
+    bg: string;
+    audio: string;
+    info: string[];
+    link: string;
+}
+
+export type WaifuHonorableType = {
+    name: string;
+    anime: string;
+    avt: string;
+    bg: string;
+    info: string;
+    link: string;
+}
+
+// -- Data --
+export const waifuList: WaifuType[] = [
     {
         personality: 1,
         appearance: 22,
@@ -629,7 +653,7 @@ export const waifuList = [
         link: "https://myanimelist.net/character/55133/Eru_Chitanda"
     }
 ];
-export const waifu_honorable = [
+export const waifu_honorable: WaifuHonorableType[] = [
     {
         name: "Mayuri",
         anime: "Date A Live",
@@ -666,7 +690,7 @@ export const waifu_honorable = [
         name: "Yamauchi Sakura",
         anime: "Kimi no Suizou wo Tabetai",
         avt: "url('https://i.pinimg.com/originals/99/44/ce/9944ce207e639e328e8d2d9891d4f32a.png')",
-        bg: "url('https://i.pinimg.com/originals/cf/f3/04/cff30430b2cea602541cdff88c510425.jpg",
+        bg: "url('https://i.pinimg.com/originals/cf/f3/04/cff30430b2cea602541cdff88c510425.jpg')",
         info: "VA: Lynn",
         link: "https://myanimelist.net/character/157117/Sakura_Yamauchi"
     }

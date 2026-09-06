@@ -1,18 +1,34 @@
 import { useState, useEffect, useMemo } from 'react';
 import { useNavigate} from 'react-router-dom';
 import { CONFIG } from '../config';
-import { demonList as initialDemonList } from '../data/demondata';
+import { type DemonType, demonList as initialDemonList } from '../data/demondata';
 import './demonlist.css';
 import Comments from '../components/Comments';
 
-const opinionChangelogData = [
+// --- Types ---
+type ChangelogType = {
+    date: string;
+    desc: string;
+}
+
+type AredlResponseType = {
+    name: string;
+    aredlRank?: number;
+}
+
+type UpdatedDemonType = DemonType & {
+    aredlRank?: number;
+}
+
+// --- Data ---
+const opinionChangelogData:ChangelogType[] = [
     { date: "May 5, 2026", desc: "This new demonlist was created!" },
     { date: "May 14, 2026", desc: "Subsonic placed at #11, HURRICANE out of top 30." },
     { date: "July 17, 2026", desc: "Caution placed at #20, Marathon out of top 30." },
     { date: "August 2, 2026", desc: "Untitled placed at #15, Night Party out of top 30." },
     { date: "August 20, 2026", desc: "Belloq placed at #11, MELTDOWN out of top 30." }
 ]; 
-const aredlChangelogData = [
+const aredlChangelogData:ChangelogType[] = [
     { date: "May 5, 2026", desc: "This new demonlist was created!" },
     { date: "May 14, 2026", desc: "Subsonic placed at #10, Mazemory out of top 30." },
     { date: "May 21, 2026", desc: "EXTREME MEMORY MIX placed at #29, Volume out of top 30." },
@@ -24,7 +40,7 @@ const aredlChangelogData = [
 
 export default function Demonlist() {
     const navigate  = useNavigate();
-    const [demons, setDemons] = useState(initialDemonList);
+    const [demons, setDemons] = useState<UpdatedDemonType[]>(initialDemonList);
     const [isLoading, setIsLoading] = useState(false);
     const [showChangelog, setShowChangelog] = useState(false);
 
@@ -33,20 +49,20 @@ export default function Demonlist() {
         const fetchAredlRanks = async () => {
             try {
                 const res = await fetch(`${CONFIG.API_BASE_URL}/api/demons`);
-                const aredlData = await res.json();
-                const rankMap = {};
+                const aredlData:AredlResponseType[] = await res.json();
+                const rankMap:Record<string, number | undefined> = {};
                 aredlData.forEach(level => {
                     rankMap[level.name.toLowerCase()] = level.aredlRank;
                 });
                 // Update the demons array with the fetched ranks
-                const updatedDemons = initialDemonList.map(demon => {
+                const updatedDemons:UpdatedDemonType[] = initialDemonList.map(demon => {
                     let foundRank = rankMap[demon.name.toLowerCase()];
                     if (foundRank === undefined && demon.fallbackName) {
                         foundRank = rankMap[demon.fallbackName.toLowerCase()];
                     }
                     return {
                         ...demon,
-                        aredlRank: foundRank !== undefined ? foundRank : NaN
+                        aredlRank: foundRank
                     };
                 });
                 setDemons(updatedDemons);
@@ -79,11 +95,18 @@ export default function Demonlist() {
     }, [demons, appliedSort]);
     const top30 = sortedDemons.slice(0, 30);
     const legacy = sortedDemons.slice(30);
+    useEffect(() => {
+        const positionsMap: Record<string, string | number> = {};
+        sortedDemons.forEach((demon, i) => {
+            positionsMap[demon.name] = i < 30 ? i + 1 : 'Legacy';
+        });
+        localStorage.setItem("saved-positions", JSON.stringify(positionsMap));
+    }, [sortedDemons]);
     const handleSortToggle = () => {
         const newState = !sortByAredl;
         setIsLoading(true);
         setSortByAredl(newState);
-        localStorage.setItem("sort-state", newState);
+        localStorage.setItem("sort-state", String(newState));
         setTimeout(() => {
             setAppliedSort(newState);
             setIsLoading(false);
@@ -94,9 +117,9 @@ export default function Demonlist() {
         : <p>The demons are ranked solely based on my opinion. Just wanna make clear that I want to rank them in the rawest form, which means I highly prioritize 60hz factor and I dont want things like high refresh rate or CBF to heavily affect the difficulty. Thus skill-based levels with hard wave and ship will be placed really high.</p>;
 
     // --- Demon Card ---
-    const DemonCard = ({ demon, index }) => (
+    const DemonCard = ({ demon, position }: {demon: UpdatedDemonType, position: number | string} ) => (
         <li 
-            onClick={() => handleDemonClick(demon, index)}
+            onClick={() => handleDemonClick(demon, position)}
             className="listElement flex flex-col md:flex-row gap-10 bg-(--buttonColor) text-(--textColor) w-[87%] my-20 p-14 border-4 rounded-3xl shadow-xl cursor-pointer"
         >
             <img src={demon.image} alt={demon.name} className="demonImg w-full object-cover md:max-w-76 rounded-2xl" />
@@ -115,10 +138,9 @@ export default function Demonlist() {
             </div>
         </li>
     );
-    const handleDemonClick = (demon, index) => {
-        const query = encodeURIComponent(demon.name);
-        const position = index < 30 ? index + 1 : 'Legacy';
-        navigate(`/demoninfo?name=${query}&position=${position}`);
+    const handleDemonClick = (demon: UpdatedDemonType, displayPosition: number | string) => {
+        const urlName = encodeURIComponent(demon.name.toLowerCase());
+        navigate(`/demoninfo/${urlName}`, { state: { position: displayPosition }});
     };
 
     return(
@@ -165,7 +187,7 @@ export default function Demonlist() {
             {/* Main list */}
             <ul className="demonlist flex flex-col items-center justify-center">
                 {top30.map((demon, i) => (
-                    <DemonCard key={demon.name} demon={demon} index={i} />
+                    <DemonCard key={demon.name} demon={demon} position={i + 1} />
                 ))}
             </ul>
             {/* Legacy list */}
@@ -205,8 +227,8 @@ export default function Demonlist() {
                 </div>
                 {legacy.length > 0 ? (
                     <ul className="legacylist flex flex-col items-center justify-center w-full">
-                        {legacy.map((demon, i) => (
-                            <DemonCard key={demon.name} demon={demon} index={i + 30} />
+                        {legacy.map((demon) => (
+                            <DemonCard key={demon.name} demon={demon} position={"Legacy"} />
                         ))}
                     </ul>
                 ) : (

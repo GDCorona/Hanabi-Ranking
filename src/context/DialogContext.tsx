@@ -1,34 +1,54 @@
-import { createContext, useContext, useState, useEffect, useRef } from 'react';
+import { createContext, useContext, useState, useEffect, useRef, type ReactNode, type ChangeEvent } from 'react';
 
-const DialogContext = createContext();
+export type DialogOptions = {
+    showMeme?: boolean;
+    defaultValue?: string;
+    input?: boolean;
+    confirm?: boolean;
+    yesText?: string;
+};
+type DialogContextType = {
+    showDialog: (message: string, options?: DialogOptions) => Promise<string | boolean | null>;
+};
 
-export const useDialog = () => useContext(DialogContext);
+const DialogContext = createContext<DialogContextType | undefined>(undefined);
+export const useDialog = () => {
+    const context = useContext(DialogContext);
+    if (!context) {
+        throw new Error("useDialog must be used within a DialogProvider");
+    }
+    return context;
+};
 
-export const DialogProvider = ({ children }) => {
-    const [modal, setModal] = useState({ isOpen: false, message: "", options: {} });
+export const DialogProvider = ({ children }: { children: ReactNode }) => {
+    const [modal, setModal] = useState<{ isOpen: boolean, message: string, options: DialogOptions}>({ 
+        isOpen: false, 
+        message: "", 
+        options: {} 
+    });
     const [inputValue, setInputValue] = useState("");
-    const promiseRef = useRef(null);
+    const promiseRef = useRef<((value: string | boolean | null) => void) | null>(null);
     useEffect(() => {
         const preloadImage = new Image();
         preloadImage.src = "/Photos/meme.jpg"; 
     }, []);
     
-    const showDialog = (message, options = {}) => {
+    const showDialog = (message: string, options: DialogOptions = {}) => {
         setInputValue(options.defaultValue || "");
         setModal({ isOpen: true, message, options });
-        return new Promise((resolve) => {
+        return new Promise<string | boolean | null>((resolve) => {
             promiseRef.current = resolve;
         });
     };
 
-    const handleClose = (result) => {
+    const handleClose = (result: string | boolean | null | undefined) => {
         setModal(prev => ({ ...prev, isOpen: false }));
-        setTimeout(() => {
-            if (promiseRef.current) promiseRef.current(result);
+        window.setTimeout(() => {
+            if (promiseRef.current) promiseRef.current(result === undefined ? false : result);
         }, 300);
     };
 
-    const handleInputResize = (e) => {
+    const handleInputResize = (e: ChangeEvent<HTMLTextAreaElement>) => {
         setInputValue(e.target.value);
         e.target.style.height = "auto";
         e.target.style.height = (e.target.scrollHeight + 4) + "px";

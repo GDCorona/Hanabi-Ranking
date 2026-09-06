@@ -1,8 +1,34 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, type MouseEvent, type CSSProperties } from 'react';
 import { useOutletContext } from 'react-router-dom';
+import { type OutletContextType } from '../components/Layout';
 import Typed from 'typed.js';
 import './about.css';
 
+// --- Types ---
+type LegacyGamesType = {
+    name: string;
+    image: string;
+}
+type TechItemType = {
+    title: string;
+    desc: string;
+    img: string;
+    deg: string;
+}
+type TechDataType = Record<string, TechItemType>;
+type OrigamiDataType = {
+    name: string;
+    img: string;
+    spanClass: string;
+}
+type CardGamesListType = {
+    name: string;
+    alt: string;
+    img: string;
+    link: string;
+}
+
+// --- Data ---
 const bgImages = [
     '/About/background.gif',
     '/About/background1.gif',
@@ -13,7 +39,7 @@ const bgImages = [
     '/About/background6.gif',
     '/About/background7.gif',
 ];
-const legacyGames = [
+const legacyGames: LegacyGamesType[] = [
     { name: "Feeding Frenzy 2", image: "/About/FeedingFrenzy2.jpg" },
     { name: "Pokiwar", image: "/About/Pokiwar.jpg" },
     { name: "Bang Bang", image: "/About/BangBang.jpg" },
@@ -23,7 +49,7 @@ const legacyGames = [
     { name: "Fruit Ninja", image: "/About/FruitNinja.png" },
     { name: "Minion Rush", image: "/About/MinionRush.png" },
 ]
-const techData = {
+const techData: TechDataType = {
     javascript: { 
         title: "JavaScript", 
         desc: "The core language I use for web development and the one I've invested the most time to learn. I still remember the first time I used it to create a simple event for a button I was amazed by how awesome it was. It's just so fun and I never got bored of learning it at all. Will try my best to utilize it even more along with CSS to create jaw-dropping effects on my website.",
@@ -55,7 +81,7 @@ const techData = {
         deg: "deg-288"
     }
 };
-const origamiData = [
+const origamiData: OrigamiDataType[] = [
     { 
         name: "FOX", 
         img: "/About/origami-fox.jpg", 
@@ -82,7 +108,7 @@ const origamiData = [
         spanClass: "col-span-1 md:col-span-3" 
     }
 ];
-const cardGamesList = [
+const cardGamesList: CardGamesListType[] = [
     { name: "Thirteen", alt: "Tiến Lên", img: "/About/card-thirteen.jpg", link: "https://youtu.be/hyMDanvDWgI?si=x1B0BA2bPOLfzoxO" },
     { name: "Blackjack", alt: "Xì Dách", img: "/About/card-blackjack.jpg", link: "https://youtu.be/xjqTIzYkGdI?si=KFvlk26IEvR36sGF" },
     { name: "Poker", alt: "Texas Hold'em", img: "/About/card-poker.jpg", link: "https://youtu.be/bEVGq4Je1Sg?si=hQqusoOcHFs0izAA" },
@@ -103,12 +129,12 @@ const cardGamesList = [
 
 export default function About() {
     // --- Hero Section ---
-    const { isGatesClosed } = useOutletContext();
+    const { isGatesClosed } = useOutletContext<OutletContextType>();
     const [bgIndex, setBgIndex] = useState(0);
     const [uptime, setUptime] = useState('Calculating...');
     const [isHeroLoaded, setIsHeroLoaded] = useState(false);
-    const typedRef = useRef(null);
-    const audioRef = useRef(null);
+    const typedRef = useRef<Typed | null>(null);
+    const audioRef = useRef<HTMLAudioElement>(null);
     // Preload audio
     useEffect(() => {
         audioRef.current = new Audio('https://feeds.soundcloud.com/stream/1493606938-corona-689894639-kaguya-noise-1.mp3'); 
@@ -122,17 +148,17 @@ export default function About() {
     };
     // Trigger typing and avatar animation
     useEffect(() => {
-        let initialTimer, typingTimer;
+        let initialTimer: number | undefined;
+        let typingTimer: number | undefined;
         if (!isGatesClosed) {
-            initialTimer = setTimeout(() => {
+            initialTimer = window.setTimeout(() => {
                 setIsHeroLoaded(true); 
-                typingTimer = setTimeout(() => {
+                typingTimer = window.setTimeout(() => {
                     if (typedRef.current) typedRef.current.destroy();
                     typedRef.current = new Typed('#typed-output', {
                         strings: [ "The lame guy who made this atrocious website" ],
                         typeSpeed: 30, backSpeed: 30, backDelay: 500, 
                         loop: false, showCursor: true, cursorChar: ' ▋',
-                        hideCursorOnComplete: true,
                         onComplete: (self) => self.cursor.style.display = 'none'
                     });
                 }, 1000);
@@ -149,7 +175,7 @@ export default function About() {
     useEffect(() => { 
         const startDate = new Date("2023-04-18T00:00:00");
         const timer = setInterval(() => {
-            const diff = new Date() - startDate;
+            const diff = new Date().getTime() - startDate.getTime();
             // Calculate time units and format with leading zeros
             const days = Math.floor(diff / (1000 * 60 * 60 * 24));
             const hours = Math.floor((diff / (1000 * 60 * 60)) % 24).toString().padStart(2, '0');
@@ -165,28 +191,28 @@ export default function About() {
     }, []);
 
     // --- Hobbies links ---
-    const scrollToSection = (id) => {
+    const scrollToSection = (id: string) => {
         document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     };
 
     // -- Coding Section --
-    const [activeTech, setActiveTech] = useState(null);
+    const [activeTech, setActiveTech] = useState<string | null>(null);
     const [orbitSpeed, setOrbitSpeed] = useState(0.2);
-    const [showCLoseBtn, setShowCloseBtn] = useState(false);
-    const orbitRef = useRef(null);
-    const requestRef = useRef();
+    const [showCloseBtn, setShowCloseBtn] = useState(false);
+    const orbitRef = useRef<HTMLDivElement>(null);
+    const requestRef = useRef<number>(0);
     const currentAngle = useRef(0);
-    const descTypedRef = useRef(null);
+    const descTypedRef = useRef<Typed | null>(null);
     const [cloneStyle, setCloneStyle] = useState({});
     const [isCloneActive, setIsCloneActive] = useState(false);
-    const wrapperRef = useRef(null);
+    const wrapperRef = useRef<HTMLElement>(null);
     // Orbit rotation
     const animateOrbit = () => {
         if (!activeTech && orbitRef.current) {
             currentAngle.current += orbitSpeed;
             orbitRef.current.style.transform = `rotate(${currentAngle.current}deg)`;         
             // Counter-rotate the icons to keep them upright
-            const innerIcons = orbitRef.current.querySelectorAll('.icon-inner');
+            const innerIcons = orbitRef.current.querySelectorAll<HTMLDivElement>('.icon-inner');
             innerIcons.forEach(icon => {
                 icon.style.transform = `rotate(${-currentAngle.current}deg)`;
             });
@@ -195,10 +221,14 @@ export default function About() {
     };
     useEffect(() => {
         requestRef.current = requestAnimationFrame(animateOrbit);
-        return () => cancelAnimationFrame(requestRef.current);
+        return () => {
+            if (requestRef.current) {
+                cancelAnimationFrame(requestRef.current);
+            }
+        };
     }, [orbitSpeed, activeTech]);
     // Tech icon click
-    const handleTechClick = (key, event) => {
+    const handleTechClick = (key: string, event: MouseEvent<HTMLDivElement>) => {
         // Calculate the exact coordinates of the clicked icon
         if (wrapperRef.current) {
             const wrapperRect = wrapperRef.current.getBoundingClientRect();
@@ -235,9 +265,9 @@ export default function About() {
 
     // --- Others Section ---
     const [activeTab, setActiveTab] = useState('drawing');
-    const [revealedTabs, setRevealedTabs] = useState([]);
+    const [revealedTabs, setRevealedTabs] = useState<string[]>([]);
     const [isOthersRevealed, setIsOthersRevealed] = useState(false);
-    const [revealedIds, setRevealedIds] = useState([]);
+    const [revealedIds, setRevealedIds] = useState<string[]>([]);
     
     // -- Scroll reveal elements --
     useEffect(() => {
@@ -254,7 +284,7 @@ export default function About() {
                         });
                     } 
                     else {
-                        const id = entry.target.dataset.id;
+                        const id = (entry.target as HTMLElement).dataset.id;
                         if (id) {
                             setRevealedIds(prev => prev.includes(id) ? prev : [...prev, id]);
                         }
@@ -393,9 +423,9 @@ export default function About() {
                     </div>
                     <div id="coding-separator-line" className={`absolute top-35 md:top-1/2 left-1/10 md:left-1/4 w-4/5 md:w-px h-0.5 md:h-4/5 bg-(--textColor) opacity-50 z-20 ${isCloneActive ? 'active-state' : ''}`}></div>
                     <div id="tech-detail-panel" className={`relative md:absolute right-0 flex flex-col justify-center text-center md:text-left w-full md:w-[75%] h-full mt-38 md:mt-0 p-6 md:pl-22 z-20 ${isCloneActive ? 'active-state' : ''}`}>
-                        <h2 className="text-3xl md:text-5xl text-(--textColor) font-extrabold mb-4">{isCloneActive && techData[activeTech].title}</h2>
+                        <h2 className="text-3xl md:text-5xl text-(--textColor) font-extrabold mb-4">{activeTech && isCloneActive && techData[activeTech].title}</h2>
                         <span id="tech-desc-typed" className="text-lg md:text-2xl text-(--textColor) leading-relaxed"></span>
-                        <button id="close-tech-btn" onClick={closeTechPanel} className={`self-start text-sm text-(--textColor) font-semibold rounded-4xl mx-auto md:mx-0 my-8 md:mt-12 px-10 py-3 border border-(--textColor) tracking-widest cursor-pointer ${showCLoseBtn ? 'active-state' : ''}`}>✕ CLOSE</button>
+                        <button id="close-tech-btn" onClick={closeTechPanel} className={`self-start text-sm text-(--textColor) font-semibold rounded-4xl mx-auto md:mx-0 my-8 md:mt-12 px-10 py-3 border border-(--textColor) tracking-widest cursor-pointer ${showCloseBtn ? 'active-state' : ''}`}>✕ CLOSE</button>
                     </div>
                 </div>
                 {/* Render Active Clone */}
@@ -552,7 +582,7 @@ export default function About() {
             {/* ====== Social Section ====== */}
             <section id="social-section" className="py-24 px-4 w-full max-w-6xl mx-auto flex flex-col gap-8 overflow-hidden">
                 <h1 className="text-center text-6xl font-extrabold m-20 text-(--textColor)">Social</h1>
-                <div className="social-row left flex items-center w-full py-2.5" style={{"--brand-color": "linear-gradient(45deg, #30baf5, #0446aa)", "--brand-glow": "#1877F2", "--delay": "0s"}}>
+                <div className="social-row left flex items-center w-full py-2.5" style={{"--brand-color": "linear-gradient(45deg, #30baf5, #0446aa)", "--brand-glow": "#1877F2", "--delay": "0s"} as CSSProperties}>
                     <a data-id="soc-fb" className={`social-item relative mx-2.5 md:mx-25 z-10 cursor-pointer ${revealedIds.includes('soc-fb') ? 'active' : ''}`} href="https://www.facebook.com/profile.php?id=100013302840565&locale=vi_VN" target="_blank" rel="noreferrer">
                         <div className="social-icon-circle flex items-center justify-center w-14 md:w-20 h-14 md:h-20 rounded-full border-2 border-(--textColor) z-20">
                             <img src="/Photos/facebook.png" alt="FB" className="w-7 md:w-10 h-7 md:h-10" />
@@ -565,7 +595,7 @@ export default function About() {
                     </a>
                     <div className="tech-line relative grow h-0.5 mx-3 md:mx-7 opacity-0"></div>
                 </div>
-                <div className="social-row right flex items-center w-full py-2.5" style={{"--brand-color": "linear-gradient(45deg, #f93969, #d30404)", "--brand-glow": "#ff0000", "--delay": "0.1s"}}>
+                <div className="social-row right flex items-center w-full py-2.5" style={{"--brand-color": "linear-gradient(45deg, #f93969, #d30404)", "--brand-glow": "#ff0000", "--delay": "0.1s"} as CSSProperties}>
                     <a data-id="soc-yt" className={`social-item pull-left relative mx-2.5 md:mx-25 z-10 cursor-pointer ${revealedIds.includes('soc-yt') ? 'active' : ''}`} href="https://youtube.com/@Hanabi1801" target="_blank" rel="noreferrer">
                         <div className="social-icon-circle flex items-center justify-center w-14 md:w-20 h-14 md:h-20 rounded-full border-2 border-(--textColor) z-20">
                             <img src="/Photos/youtube.png" alt="YT" className="w-7 md:w-10 h-7 md:h-10" />
@@ -578,7 +608,7 @@ export default function About() {
                     </a>
                     <div className="tech-line relative grow order-first h-0.5 mx-3 md:mx-7 opacity-0"></div>
                 </div>
-                <div className="social-row left flex items-center w-full py-2.5" style={{"--brand-color": "linear-gradient(135deg, #921fde, #5865F2)", "--brand-glow": "#8958f2", "--delay": "0.2s"}}>
+                <div className="social-row left flex items-center w-full py-2.5" style={{"--brand-color": "linear-gradient(135deg, #921fde, #5865F2)", "--brand-glow": "#8958f2", "--delay": "0.2s"} as CSSProperties}>
                     <a data-id="soc-dc" className={`social-item relative mx-2.5 md:mx-25 z-10 cursor-pointer ${revealedIds.includes('soc-dc') ? 'active' : ''}`} href="http://discord.com/users/785306828661456906" target="_blank" rel="noreferrer">
                         <div className="social-icon-circle flex items-center justify-center w-14 md:w-20 h-14 md:h-20 rounded-full border-2 border-(--textColor) z-20">
                             <img src="/Photos/discord.png" alt="DC" className="w-7 md:w-10 h-7 md:h-10" />
@@ -591,7 +621,7 @@ export default function About() {
                     </a>
                     <div className="tech-line relative grow h-0.5 mx-3 md:mx-7 opacity-0"></div>
                 </div>
-                <div className="social-row right flex items-center w-full py-2.5" style={{"--brand-color": "linear-gradient(45deg, #ea00bc, #fc2b5f, #ffd269)", "--brand-glow": "#fc2b5f", "--delay": "0.3s"}}>
+                <div className="social-row right flex items-center w-full py-2.5" style={{"--brand-color": "linear-gradient(45deg, #ea00bc, #fc2b5f, #ffd269)", "--brand-glow": "#fc2b5f", "--delay": "0.3s"} as CSSProperties}>
                     <a data-id="soc-ig" className={`social-item pull-left relative mx-2.5 md:mx-25 z-10 cursor-pointer ${revealedIds.includes('soc-ig') ? 'active' : ''}`} href="https://www.instagram.com/l___hanabi___l/" target="_blank" rel="noreferrer">
                         <div className="social-icon-circle flex items-center justify-center w-14 md:w-20 h-14 md:h-20 rounded-full border-2 border-(--textColor) z-20">
                             <img src="/Photos/instagram.png" alt="IG" className="w-7 md:w-10 h-7 md:h-10" />
