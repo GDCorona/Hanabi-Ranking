@@ -26,7 +26,8 @@ const opinionChangelogData:ChangelogType[] = [
     { date: "May 14, 2026", desc: "Subsonic placed at #11, HURRICANE out of top 30." },
     { date: "July 17, 2026", desc: "Caution placed at #20, Marathon out of top 30." },
     { date: "August 2, 2026", desc: "Untitled placed at #15, Night Party out of top 30." },
-    { date: "August 20, 2026", desc: "Belloq placed at #11, MELTDOWN out of top 30." }
+    { date: "August 20, 2026", desc: "Belloq placed at #11, MELTDOWN out of top 30." },
+    { date: "September 30, 2026", desc: "Wasureta placed at #2, Cataclysm out of top 30." }
 ]; 
 const aredlChangelogData:ChangelogType[] = [
     { date: "May 5, 2026", desc: "This new demonlist was created!" },
@@ -36,6 +37,7 @@ const aredlChangelogData:ChangelogType[] = [
     { date: "July 17, 2026", desc: "Caution placed at #24, EXTREME MEMORY MIX out of top 30." },
     { date: "August 2, 2026", desc: "Untitled placed at #13, HURRICANE out of top 30." },
     { date: "August 20, 2026", desc: "Belloq placed at #9, Cerebral Hemorrhage out of top 30." },
+    { date: "September 30, 2026", desc: "Wasureta placed at #4, Loop out of top 30." }
 ];
 
 export default function Demonlist() {

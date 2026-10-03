@@ -38,6 +38,7 @@ export const tiers:TierType[] = [
   { name: "Catastrophic", color: "#eb6560" }, 
   { name: "Inexorable", color: "#ffc183" },
   { name: "Excruciating", color: "#ffe699" },
+  { name: "Merciless", color: "#a6e58c" },
   { name: "Extended list", color: "#6e6e6e" },
   { name: "Main list", color: "#5e1c1c" }
 ];
@@ -64,6 +65,20 @@ export const demonList:DemonType[] = [
     enjoyment: "9.3/10",
     date: "23/3/2026",
     video: "lG7_MKyz7wA?si=Cw1rYx6qe_b9sqFL"
+  },
+  {
+    name: "Wasureta",
+    creator: "HelpegasuS & more",
+    image: "/Demonlist/Thumbnails/Wasureta.png",
+    difficulty: "Terrifying tier NLW",
+    opinion: "Low Catastrophic tier NLW",
+    difficultyValue: 11.24,
+    fps: "240 (CBS)",
+    attempts: "44385",
+    worstFail: "92%",
+    enjoyment: "6/10",
+    date: "30/9/2026",
+    video: "_N02ReLOjlU?si=9S047Xec_7NLlyxR"
   },
   {
     name: "Nhelv",
@@ -459,6 +474,7 @@ export const demonList:DemonType[] = [
     date: "11/4/2026",
     video: "_JU4jxbXxbc?si=_VGNvc0uFep0g2Ab"
   },
+  // Not list worthy
   {
     name: "Cataclysm",
     creator: "GgbOy",
@@ -474,7 +490,6 @@ export const demonList:DemonType[] = [
     date: "7/2/2026",
     video: "Nnmplz2ZWd0?si=UUcZ5oE9-o9Q2VxT"
   },
-  // Not list worthy
   {
     name: "MELTDOWN",
     creator: "Darwin",
