@@ -78,7 +78,7 @@ export const demonList:DemonType[] = [
     worstFail: "92%",
     enjoyment: "6/10",
     date: "30/9/2026",
-    video: "_N02ReLOjlU?si=9S047Xec_7NLlyxR"
+    video: "TqRSYWeNXKo?si=B_GqtTwQLTvXro9s"
   },
   {
     name: "Nhelv",
