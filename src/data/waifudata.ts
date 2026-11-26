@@ -172,7 +172,7 @@ export const waifuList: WaifuType[] = [
     {
         personality: 8,
         appearance: 18,
-        voice: 13,
+        voice: 14,
         name: "Sanka Rea",
         anime: "Sankarea",
         avt: [
@@ -192,8 +192,29 @@ export const waifuList: WaifuType[] = [
     },
     {
         personality: 9,
+        appearance: 10,
+        voice: 11,
+        name: "Emilia",
+        anime: "Re:Zero",
+        avt: [
+            "url('https://i.pinimg.com/originals/ed/a2/f1/eda2f1681a679d941eb1eb44087c2f1d.jpg')",
+            "url('https://i.pinimg.com/originals/e1/53/a8/e153a8ec8fe4a9aab6843bca96b2a7d7.jpg')",
+            "url('https://i.pinimg.com/originals/d0/30/ee/d030ee769dbda672f92f05fb141c2e4b.jpg')",
+            "url('https://i.pinimg.com/originals/26/9e/79/269e798722c9eab14320ad4b5c1e8272.gif')"
+        ],
+        bg: "url('https://i.pinimg.com/originals/98/fa/9d/98fa9d624cf4c5076fa090d049d5d729.jpg')", 
+        audio: "https://feeds.soundcloud.com/stream/1600425729-corona-689894639-emilia-voice.mp3",
+        info: [
+            "VA: Takahashi Rie \n Half-elf girl who is one of the candidates to become the next ruler in the royal election. She is kind, cheerful and willing to give other people a help. However she has received unfair discrimination from others because of her identical appearance with Satella the Witch of Envy and that has resulted in her sometimes feeling sad and isolated.", 
+            "VA: Takahashi Rie \n Emilia genuinely looks so elegant and well dressed, perfectly fits her status as a noblewoman. She just shines more than any other characters in Re Zero in terms of appearance. The ones that I think can come up to her level of charm are Priscilla and Anastasia, who are the other candiates in the royal election. However they didn't appear much in the series thus didn't leave me enough impression.", 
+            "VA: Takahashi Rie \n Her voice is sugooooooku sweet and heart-warming (╯▽╰ ). It's so awesome to know that she is also the VA for Hoshino Ai our beloved idol ✪ ω ✪."
+        ],
+        link: "https://myanimelist.net/character/118737/Emilia"
+    },
+    {
+        personality: 10,
         appearance: 3,
-        voice: 15,
+        voice: 16,
         name: "Kirisaki Chitoge",
         anime: "Nisekoi",
         avt: [
@@ -212,50 +233,8 @@ export const waifuList: WaifuType[] = [
         link: "https://myanimelist.net/character/48391/Chitoge_Kirisaki"
     },
     {
-        personality: 10,
-        appearance: 15,
-        voice: 14,
-        name: "Isla",
-        anime: "Plastic Memories",
-        avt: [
-            "url('https://i.pinimg.com/originals/b5/93/40/b5934057259d683141357f530ff5bbda.jpg')",
-            "url('https://i.pinimg.com/originals/d2/c1/4f/d2c14f2829827365d80d02a4d459523f.jpg')",
-            "url('https://i.pinimg.com/originals/a7/93/82/a793827af19fcd9056db5284f1914b29.jpg')",
-            "url('https://i.pinimg.com/originals/4a/8b/1e/4a8b1ebd14c28a0b09601d90e21c61a6.gif')"
-        ],
-        bg: "url('https://i.pinimg.com/originals/72/0a/d7/720ad71ee9cb909f51d9648d3c09777d.jpg')",
-        audio: "https://feeds.soundcloud.com/stream/1597966959-corona-689894639-isla-voice.mp3",
-        info: [
-            "VA: Amamiya Sora \n A female giftia works in SAI Corporation, an organization specializes in collecting expired giftias (Giftias are highly advanced androids that looks and act exactly like human. Expired giftias will lose their memories and become hostile so they need to be collected). Despite being shy and clumsy, she is lively, caring and willing to help others. It was really sad to see her trying not to admit her feelings to Tsukasa as her life is running out and she afraid that he would be hurt. When they got to confess their feelings to each other it was already the 10th eps and I could only enjoy their beautiful relationship for a short amount of times ╯︿╰.", 
-            "VA: Amamiya Sora \n Twin-tails girls are freaking cute 😍. Along with her childish appearance and clumsy character it just makes me adore her so much! Besides, I've just known that Plastic Memories was produced by Doga Kobo the studio that also adapted Oshi no Ko, their art honestly looks very neat!", 
-            "VA: Amamiya Sora \n To describe anime girls voices I have no choice but to overuse the words \"chill\", \"soft\", \"cute\" and \"sweet\" since almost all of my favorite girls sounds like that 😑. Isla has one of the best \"soft\" voice for me and it's relaxing hearing her voice throughout the anime. However it slowly turned out to be depressing at the end when she was fear of never be able to meet Tsukasa again, man I tried so hard not to cry (┬┬﹏┬┬)."
-        ],
-        link: "https://myanimelist.net/character/124049/Isla"
-    },
-    {
         personality: 11,
-        appearance: 9,
-        voice: 9,
-        name: "Tachibana Kanade",
-        anime: "Angel Beats!",
-        avt: [
-            "url('https://i.pinimg.com/originals/47/44/5b/47445bdf7c3991a65e2c2bd92a21ca08.jpg')",
-            "url('https://i.pinimg.com/originals/2c/37/00/2c370043956815a2c1056e2e621118af.jpg')",
-            "url('https://i.pinimg.com/originals/93/32/65/933265e897663478f31fc15a6c72f850.jpg')",
-            "url('https://i.pinimg.com/originals/3b/9c/b1/3b9cb118955a0908e42667e2397aa942.gif')"
-        ],
-        bg: "url('https://i.pinimg.com/originals/ae/0b/83/ae0b8342ae4fb78abe7f0204e2861fe4.jpg')", 
-        audio: "https://feeds.soundcloud.com/stream/1600425795-corona-689894639-kanade-voice.mp3",
-        info: [
-            "VA: Hanazawa Kana \n The Student Council president of the afterlife school. She is regarded as \"Tenshi\" and is seen as the ultimate enemy by the SSS (Shinda Sekai Sensen), a faction of students who have unwanted deaths and desire to fight against Tenshi in order to take control of their own lives. Although she has various powerful Guard Skills, she has never wanted to fight and hurt anyone; but in fact she just wants to oversee the process of the afterlife. In the end it's revealed that her heart was Otonashi's heart, which he donated before his death. I am so pleased that she reunited with Otonashi in the last scene (not 100% sure but nvm), just wish it was more clear 😌.", 
-            "VA: Hanazawa Kana \n It's easy for you to recognize the resemblance between her style and Charlotte characters. It's because Angel Beats is produced by P.A. Works, which is the studio that made Charlotte (the best art anime of all times). That's enough for you to know how beautiful she is in my eyes 🙃👍. Her sharp golden eyes alongside with her long silver hair make it really fit with her personality as a kuudere.", 
-            "VA: Hanazawa Kana \n She has the same voice with Onodera so Awwwww her voice is so smooth!!! (～﹃～) Except that she barely show her emotion at all...For most of the time she just names her Guard Skills which make her sounds like an AI killing machine for me lmao :/."
-        ],
-        link: "https://myanimelist.net/character/22369/Kanade_Tachibana"
-    },
-    {
-        personality: 12,
-        appearance: 13,
+        appearance: 14,
         voice: 6,
         name: "Nakano Miku",
         anime: "Gotoubun no Hanayome",
@@ -275,9 +254,51 @@ export const waifuList: WaifuType[] = [
         link: "https://myanimelist.net/character/160603/Miku_Nakano"
     },
     {
+        personality: 12,
+        appearance: 16,
+        voice: 15,
+        name: "Isla",
+        anime: "Plastic Memories",
+        avt: [
+            "url('https://i.pinimg.com/originals/b5/93/40/b5934057259d683141357f530ff5bbda.jpg')",
+            "url('https://i.pinimg.com/originals/d2/c1/4f/d2c14f2829827365d80d02a4d459523f.jpg')",
+            "url('https://i.pinimg.com/originals/a7/93/82/a793827af19fcd9056db5284f1914b29.jpg')",
+            "url('https://i.pinimg.com/originals/4a/8b/1e/4a8b1ebd14c28a0b09601d90e21c61a6.gif')"
+        ],
+        bg: "url('https://i.pinimg.com/originals/72/0a/d7/720ad71ee9cb909f51d9648d3c09777d.jpg')",
+        audio: "https://feeds.soundcloud.com/stream/1597966959-corona-689894639-isla-voice.mp3",
+        info: [
+            "VA: Amamiya Sora \n A female giftia works in SAI Corporation, an organization specializes in collecting expired giftias (Giftias are highly advanced androids that looks and act exactly like human. Expired giftias will lose their memories and become hostile so they need to be collected). Despite being shy and clumsy, she is lively, caring and willing to help others. It was really sad to see her trying not to admit her feelings to Tsukasa as her life is running out and she afraid that he would be hurt. When they got to confess their feelings to each other it was already the 10th eps and I could only enjoy their beautiful relationship for a short amount of times ╯︿╰.", 
+            "VA: Amamiya Sora \n Twin-tails girls are freaking cute 😍. Along with her childish appearance and clumsy character it just makes me adore her so much! Besides, I've just known that Plastic Memories was produced by Doga Kobo the studio that also adapted Oshi no Ko, their art honestly looks very neat!", 
+            "VA: Amamiya Sora \n To describe anime girls voices I have no choice but to overuse the words \"chill\", \"soft\", \"cute\" and \"sweet\" since almost all of my favorite girls sounds like that 😑. Isla has one of the best \"soft\" voices for me and it's relaxing hearing her voice throughout the anime. However it slowly turned out to be depressing at the end when she was fear of never be able to meet Tsukasa again, man I tried so hard not to cry (┬┬﹏┬┬)."
+        ],
+        link: "https://myanimelist.net/character/124049/Isla"
+    },
+    {
         personality: 13,
-        appearance: 10,
-        voice: 16,
+        appearance: 8,
+        voice: 9,
+        name: "Tachibana Kanade",
+        anime: "Angel Beats!",
+        avt: [
+            "url('https://i.pinimg.com/originals/47/44/5b/47445bdf7c3991a65e2c2bd92a21ca08.jpg')",
+            "url('https://i.pinimg.com/originals/2c/37/00/2c370043956815a2c1056e2e621118af.jpg')",
+            "url('https://i.pinimg.com/originals/93/32/65/933265e897663478f31fc15a6c72f850.jpg')",
+            "url('https://i.pinimg.com/originals/3b/9c/b1/3b9cb118955a0908e42667e2397aa942.gif')"
+        ],
+        bg: "url('https://i.pinimg.com/originals/ae/0b/83/ae0b8342ae4fb78abe7f0204e2861fe4.jpg')", 
+        audio: "https://feeds.soundcloud.com/stream/1600425795-corona-689894639-kanade-voice.mp3",
+        info: [
+            "VA: Hanazawa Kana \n The Student Council president of the afterlife school. She is regarded as \"Tenshi\" and is seen as the ultimate enemy by the SSS (Shinda Sekai Sensen), a faction of students who have unwanted deaths and desire to fight against Tenshi in order to take control of their own lives. Although she has various powerful Guard Skills, she has never wanted to fight and hurt anyone; but in fact she just wants to oversee the process of the afterlife. In the end it's revealed that her heart was Otonashi's heart, which he donated before his death. I am so pleased that she reunited with Otonashi in the last scene (not 100% sure but nvm), just wish it was more clear 😌.", 
+            "VA: Hanazawa Kana \n It's easy for you to recognize the resemblance between her style and Charlotte characters. It's because Angel Beats is produced by P.A. Works, which is the studio that made Charlotte (the best art anime of all times). That's enough for you to know how beautiful she is in my eyes 🙃👍. Her sharp golden eyes alongside with her long silver hair make it really fit with her personality as a kuudere.", 
+            "VA: Hanazawa Kana \n She has the same voice with Onodera so Awwwww her voice is so smooth!!! (～﹃～) Except that she barely show her emotion at all...For most of the time she just names her Guard Skills which make her sounds like an AI killing machine for me lmao :/."
+        ],
+        link: "https://myanimelist.net/character/22369/Kanade_Tachibana"
+    },
+    {
+        personality: 14,
+        appearance: 9,
+        voice: 17,
         name: "Otosaka Ayumi",
         anime: "Charlotte",
         avt: [
@@ -296,8 +317,8 @@ export const waifuList: WaifuType[] = [
         link: "https://myanimelist.net/character/129120/Ayumi_Otosaka"
     },
     {
-        personality: 14,
-        appearance: 14,
+        personality: 15,
+        appearance: 15,
         voice: 18,
         name: "Itsuka Kotori",
         anime: "Date A Live",
@@ -317,7 +338,7 @@ export const waifuList: WaifuType[] = [
         link: "https://myanimelist.net/character/65263/Kotori_Itsuka"
     },
     {
-        personality: 15,
+        personality: 16,
         appearance: 4,
         voice: 22,
         name: "Hoshino Ruby",
@@ -338,7 +359,7 @@ export const waifuList: WaifuType[] = [
         link: "https://myanimelist.net/character/186921/Ruby_Hoshino"
     },
     {
-        personality: 16,
+        personality: 17,
         appearance: 21,
         voice: 25,
         name: "Iino Miko",
@@ -357,27 +378,6 @@ export const waifuList: WaifuType[] = [
             "VA: Tomita Miyu \n Even though her voice doesn't give me much impression, it still gives me a lot of chill and hapiness especially in her misunderstanding moments. My most unforgettable moment of her voice is when she miscomprehended Stubame senpai's invite to the party at her house. If you have watched the movie you know what I am refering to =)) That scene was just so hillarious."
         ],
         link: "https://myanimelist.net/character/152052/Miko_Iino"
-    },
-    {
-        personality: 17,
-        appearance: 17,
-        voice: 17,
-        name: "Emilia",
-        anime: "Re:Zero",
-        avt: [
-            "url('https://i.pinimg.com/originals/ed/a2/f1/eda2f1681a679d941eb1eb44087c2f1d.jpg')",
-            "url('https://i.pinimg.com/originals/e1/53/a8/e153a8ec8fe4a9aab6843bca96b2a7d7.jpg')",
-            "url('https://i.pinimg.com/originals/d0/30/ee/d030ee769dbda672f92f05fb141c2e4b.jpg')",
-            "url('https://i.pinimg.com/originals/26/9e/79/269e798722c9eab14320ad4b5c1e8272.gif')"
-        ],
-        bg: "url('https://i.pinimg.com/originals/98/fa/9d/98fa9d624cf4c5076fa090d049d5d729.jpg')", 
-        audio: "https://feeds.soundcloud.com/stream/1600425729-corona-689894639-emilia-voice.mp3",
-        info: [
-            "VA: Takahashi Rie \n Half-elf girl who is one of the candidates to become the next ruler in the royal election. She is kind, cheerful and willing to give other people a help. However she has received unfair discrimination from others because of her identical appearance with Satella the Witch of Envy and that has resulted in her sometimes feeling sad and isolated.", 
-            "VA: Takahashi Rie \n Emilia genuinely looks so elegant and well dressed, perfectly fits her status as a noblewoman. She just shines more than any other characters in Re Zero in terms of appearance. The ones that I think can come up to her level of charm are Priscilla and Anastasia, who are the other candiates in the royal election. However they didn't appear much in the series thus didn't leave me enough impression.", 
-            "VA: Takahashi Rie \n Ayoooo such a sweet, heart-warming voice that could melt even the coldest heart (╯▽╰ ). It's so awesome to know that she is also the VA for Hoshino Ai our beloved idol ✪ ω ✪."
-        ],
-        link: "https://myanimelist.net/character/118737/Emilia"
     },
     {
         personality: 18,
@@ -403,7 +403,7 @@ export const waifuList: WaifuType[] = [
     {
         personality: 19,
         appearance: 26,
-        voice: 11,
+        voice: 12,
         name: "Takanashi Rikka",
         anime: "Chuunibyou demo Koi ga Shitai!",
         avt: [
@@ -424,7 +424,7 @@ export const waifuList: WaifuType[] = [
     {
         personality: 20,
         appearance: 1,
-        voice: 12,
+        voice: 13,
         name: "Kurobane Yusa",
         anime: "Charlotte",
         avt: [
@@ -444,7 +444,7 @@ export const waifuList: WaifuType[] = [
     },
     {
         personality: 21,
-        appearance: 11,
+        appearance: 12,
         voice: 2,
         name: "Shiro",
         anime: "No Game No Life",
@@ -465,7 +465,7 @@ export const waifuList: WaifuType[] = [
     },
     {
         personality: 22,
-        appearance: 12,
+        appearance: 13,
         voice: 23,
         name: "Nakano Itsuki",
         anime: "Gotoubun no Hanayome",
@@ -486,7 +486,7 @@ export const waifuList: WaifuType[] = [
     },
     {
         personality: 23,
-        appearance: 6,
+        appearance: 11,
         voice: 7,
         name: "Illyasviel von Einzbern",
         anime: "Fate/Stay Night",
@@ -507,7 +507,7 @@ export const waifuList: WaifuType[] = [
     },
     {
         personality: 24,
-        appearance: 8,
+        appearance: 7,
         voice: 28,
         name: "Nao Tomori",
         anime: "Charlotte",
@@ -633,7 +633,7 @@ export const waifuList: WaifuType[] = [
     },
     {
         personality: 30,
-        appearance: 7,
+        appearance: 6,
         voice: 20,
         name: "Chitanda Eru",
         anime: "Hyouka",
