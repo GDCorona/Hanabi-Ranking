@@ -52,6 +52,21 @@ export const tiers:TierType[] = [
 */
 export const demonList:DemonType[] = [
   {
+    name: "Limbo but uwu ig idk",
+    creator: "Akunakunn",
+    image: "/Demonlist/Thumbnails/Lbuii.png",
+    difficulty: "Merciless tier NLW",
+    opinion: "High Excruciating tier NLW",
+    difficultyValue: 13.83,
+    peakRank: 145,
+    fps: "240",
+    attempts: "75440",
+    worstFail: "85%x2",
+    enjoyment: "9.7/10",
+    date: "9/12/2026",
+    video: "4nWrzvFDRyQ?si=FzMNolkHQSyt-VVa"
+  },
+  {
     name: "Lithium",
     creator: "L4TeZk & more",
     image: "/Demonlist/Thumbnails/Lithium.png",
